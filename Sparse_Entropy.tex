@@ -1,0 +1,447 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\author{Zhouding Liu}
+\address{Independent Researcher}
+\date{December 28, 2026}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\Gamma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\loss}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\fr}{\mathcal R}
+\title[Entropy loss at sparse random times]{Entropy loss at sparse random times}
+\subjclass[2020]{Primary 37A35. Secondary 37A20, 37A25, 60G10}
+\keywords{Completely positive entropy, relative mixing, sparse sampling, orbit equivalence, amenable action, Bernoulli extension}
+\hypersetup{pdftitle={Entropy loss at sparse random times},pdfauthor={Zhouding Liu}}
+\begin{document}
+\begin{abstract}
+Rudolph and Weiss conjectured that separation alone does not ensure
+entropy mixing when a factor chooses the observation times.
+In a Bernoulli extension, a random translate of an arithmetic
+progression can repeat a single fair bit at every observation, however
+large the gap. We determine the largest asymptotic entropy loss for
+any given sequence of sparse samples over a free ergodic action of a
+countable amenable group. Count the visits to a set of small measure
+and omit the first visit in each sample. The largest limiting fraction
+left as the measure tends to zero is exactly the worst normalized loss
+over relatively completely positive entropy extensions. One fixed
+partition of a Bernoulli extension attains it.
+\end{abstract}
+\maketitle
+
+\section{A question about the choice of times}
+
+A finite observation in a $K$-system has nearly additive entropy at
+widely separated times, uniformly in the number of observations.
+Rudolph and Weiss \cite[Theorems~2.12 and 2.13]{RW} allow a factor
+to choose the times. They assume that the sampled orbit points can
+be listed by invertible measure-preserving maps in the full group.
+On page 1125, between Definitions 2.8 and 2.9, they conjecture that
+quasi-spreadness alone is insufficient for the corresponding variable-set
+version of Theorem 2.7. The following example proves their conjecture.
+
+\begin{example}\label{run}
+Let $(Y_i)_{i\in\Z}$ and $(W_i)_{i\in\Z}$ be independent sequences
+of independent fair bits, with the first sequence as factor.
+The observation at time $s$ is
+\[
+             W_{a(s)},\qquad a(s)=\max\{i\le s:Y_i=1\}.
+\]
+This is one fixed two-set partition under the shift. Given the factor,
+each observation has entropy $\log 2$. For $n\ge1$ and $k\ge2$,
+choose the first $t\ge0$ with $Y_t=1$ followed by at least
+$(k-1)n$ zeros. This time is finite almost surely, by testing disjoint
+blocks. At the times
+\[
+                  t,\ t+n,\ \ldots,\ t+(k-1)n
+\]
+all observations equal $W_t$. The joint conditional entropy is
+$\log 2$, so the loss per observation is $(1-1/k)\log 2$.
+This is the largest possible loss for $k$ binary observations.
+The extension is relatively Bernoulli and hence relatively $K$.
+Even $k=2$ suffices.
+\end{example}
+
+The example directs many observations into a set of small measure.
+There is a distinction between one visit and several. For instance,
+keep time zero and choose just one further time $t\ge n$ by any
+measurable rule on the factor. The two observations have asymptotically
+additive conditional entropy in every relatively $K$ extension, even
+if the point at time $t$ always lies in a set of measure tending to zero.
+This will follow from the next theorem.
+
+\subsection{Samples and conditional entropy}
+Let a countably infinite amenable group $\G$ act freely and ergodically
+by probability-preserving transformations on a standard probability
+space $(Y,\nu)$. Write $gy$ for a left action. Let $S_j(y)$ be a
+measurable $k_j$-element subset of $\G$ with $1\le k_j<\infty$,
+and write
+\[
+                    E_j(y)=\{gy:g\in S_j(y)\}.
+\]
+Freeness makes these points distinct almost surely. We discard a
+single invariant null set whenever needed. For a finite symmetric
+$F\subset\G$ containing the identity, a sample is $F$-separated if
+no two distinct points $z,z'$ in it have $z'\in Fz$. Our convention
+tests $g'g^{-1}$ for two labels $g,g'$.
+Call the sequence \emph{quasi-spread} if, for every such $F$,
+\begin{equation}\label{qs}
+    \frac1{k_j}\int \min\{|E_j(y)\setminus D|:
+             D\subset E_j(y)\ \text{is $F$-separated}\}\,d\nu(y)
+                          \longrightarrow0 .
+\end{equation}
+The deleted fraction lies in $[0,1]$, so this is equivalently
+convergence in probability. Exhausting the group gives the formulation
+in terms of exceptional sets and exceptional indices in \cite{RW},
+with differences taken in the order appropriate to the action.
+
+Consider an ergodic extension $\pi:(X,\mu)\to(Y,\nu)$ with relatively
+completely positive entropy (relative CPE). Thus each finite partition
+not measurable over the factor $\Y$ has strictly positive entropy
+rate relative to $\Y$. Let $P$ have at most $q$ labels, $q\ge2$,
+and use natural logarithms. Disintegrate $\mu$ over $Y$ as $\mu_y$.
+For $z=gy$ write $P_z(x)=P(gx)$ on the fiber over $y$.
+For finite $D$ in the orbit of $y$ let
+\[
+    H_y(D)=H_{\mu_y}\big((P_z)_{z\in D}\big),\qquad
+    \loss_y(D)=\sum_{z\in D}H_y(\{z\})-H_y(D).
+\]
+These numbers do not change when the reference point $y$ is moved
+along its orbit, since $g_\#\mu_y=\mu_{gy}$. We write
+\[
+       \Delta_j(P)=\frac1{k_j}\int\loss_y(E_j(y))\,d\nu(y).
+\]
+By subadditivity this is the $L^1$ difference of the two normalized
+conditional entropy functions in \cite{RW}.
+
+\subsection{The exact loss}
+For measurable $A\subset Y$ set
+\[
+  C_j(A)=\frac1{k_j}\int\big(|E_j(y)\cap A|-1\big)_+\,d\nu(y),
+  \qquad
+  c=\lim_{\delta\downarrow0}\limsup_{j\to\infty}
+                                \sup_{\nu(A)\le\delta} C_j(A).
+\]
+The set may depend on the sample rule $j$, but must be the same
+for all starting points $y$ at that index.
+
+\begin{theorem}\label{main}
+For every quasi-spread sequence and every $q\ge2$,
+\[
+      \sup_{X,\ P:\,|P|\le q}\ \limsup_{j\to\infty}\Delta_j(P)
+                                 = c\log q ,
+\]
+where the supremum ranges over the relative CPE extensions above.
+It is attained on the product with a Bernoulli shift by a single
+partition whose conditional distribution is uniform on $q$ labels.
+\end{theorem}
+
+\begin{corollary}\label{iff}
+For arbitrary samples, $\Delta_j(P)\to0$ for every finite partition
+in every such extension if and only if \eqref{qs} holds and $c=0$.
+It suffices to test binary partitions on the product with the fair
+Bernoulli shift.
+\end{corollary}
+
+Under the uniformity assumption of \cite{RW} the expected number of
+visits to $A$ equals $k_j\nu(A)$, which gives $c=0$. If $k_j\to\infty$,
+omitting one visit changes the normalized count by at most $1/k_j$.
+For bounded sizes the omission can change the answer. In the example
+with times $0,t$ above, a second visit to $A$ requires $y\in A$.
+Thus $C_j(A)\le\nu(A)/2$ regardless of the law of the second point.
+
+\section{Two estimates on an orbit}
+
+We first record the part of the entropy argument that uses the action.
+Let $U$ be a free probability-preserving transformation of $Y$ with
+the same orbits as $\G$, given by the orbit equivalence theorem
+\cite{CFW}. If $Uy=g(y)y$, its lift to $X$ is
+$\widehat Ux=g(\pi x)x$. The lift preserves measure by partitioning
+according to $g(y)$, and has the same orbits as the original extension.
+In particular it is ergodic. The orbit change is factor-measurable,
+so \cite[Theorem~2.6]{RW} implies that $\widehat U$ is relatively $K$.
+
+\begin{lemma}\label{tail}
+There are nonnegative measurable functions $b_r$ on $Y$ with
+$\int b_r\,d\nu\to0$ as $r\to\infty$ such that
+\[
+              \loss_y(D)\le\sum_{z\in D} b_r(z)
+\]
+whenever the points of $D$ have pairwise $U$-time distances greater
+than $r$.
+\end{lemma}
+\begin{proof}
+For $z\in Y$ let $b_r(z)$ be the mutual information under $\mu_z$
+between $P$ and the sequence $P\circ\widehat U^i$, $i\ge r+1$.
+It is the increasing limit for finite future blocks. Ordering $D$
+from last to first in $U$-time, the chain rule bounds each entropy
+loss by the corresponding $b_r$.
+
+For completeness, put
+$\F_m=\Y\vee\bigvee_{i\ge m}\widehat U^{-i}P$.
+The tail $\bigcap_m\F_m$ is $\Y$ modulo null sets. Indeed if a
+finite partition $Q$ belongs to this tail, its entire orbit is
+measurable in $\F_1$. Write $h$ for entropy rate relative to $\Y$.
+The relative future formula gives
+$h(P\vee Q)=H(P\mid\F_1)=h(P)$.
+On the other hand the chain rule for a block of $N$ pairs, taking
+the $Q$-block first and then the $P$-block in reverse order, bounds
+its conditional entropy below by that of the $Q$-block plus
+$N H(P\mid\F_1)$. For each site one can condition on the whole
+$Q$-orbit and the full strict future of $P$. Thus $h(Q)=0$, so
+relative CPE makes $Q$ factor-measurable. This proves the tail
+assertion. Reverse martingale convergence now gives
+\[
+      \int b_r\,d\nu=H(P\mid\Y)-H(P\mid\F_{r+1})\longrightarrow0 .
+\]
+\end{proof}
+
+The next inequality explains why a single common point costs at most
+one observation, even when the point occurs in many different samples.
+
+\begin{lemma}\label{share}
+If $D_1,\ldots,D_s$ are pairwise disjoint finite subsets of an orbit,
+and $z$ belongs to none of them, then
+\[
+   \sum_{i=1}^s\loss_y(D_i\cup\{z\})
+        \le H_y(\{z\})+\loss_y\Big(\bigcup_{i=1}^s D_i\Big).
+\]
+Deleting one point from any finite set decreases $\loss_y$ by a
+quantity in $[0,\log q]$.
+\end{lemma}
+\begin{proof}
+The left side is the sum of the individual entropies over
+$\bigcup_iD_i$ minus the sum of the block entropies conditional on
+$P_z$. The latter sum is at least the joint entropy of the union
+conditional on $P_z$, which is at least the unconditional joint
+entropy minus $H_y(\{z\})$. The deletion cost is a mutual information.
+\end{proof}
+
+For a fixed index suppress $j$ and write $k=k_j$. The number of
+samples containing a given point is
+\[
+    m(z)=\sum_{g\in\G}\ind_{\{g\in S_j(g^{-1}z)\}} .
+\]
+In particular $\int m\,d\nu=k$, and $m$ is finite almost everywhere.
+We will repeatedly change the order of counting by the identity
+\begin{equation}\label{mass}
+  \int\sum_{z\in E(y)} a(y,z)\,d\nu(y)
+     =\int\sum_{y:\,z\in E(y)} a(y,z)\,d\nu(z)
+\end{equation}
+for nonnegative measurable $a$. This follows by summing the changes
+of variables $z=gy$.
+
+This count also removes the optimization over all small sets in the
+formula for $c$. Restoring the index on $m$, we have
+\begin{equation}\label{degree}
+      c=\lim_{C\to\infty}\limsup_{j\to\infty}
+                    C_j\big(\{m_j>Ck_j\}\big).
+\end{equation}
+Indeed the displayed sets have measure at most $1/C$. In the other
+direction, visits to $A\cap\{m_j\le Ck_j\}$ have normalized mean at
+most $C\nu(A)$ by \eqref{mass}. Thus
+$C_j(A)\le C_j(\{m_j>Ck_j\})+C\nu(A)$. First let the measure budget
+tend to zero for fixed $C$, then let $C$ grow.
+
+\begin{lemma}\label{regular}
+Suppose $D_j(y)\subset E_j(y)$ is chosen measurably and
+$m(z)\le Ck_j$ for every retained point, for a fixed $C$.
+Under \eqref{qs},
+\[
+        \frac{1}{k_j}\int\loss_y(D_j(y))\,d\nu(y)\to0 .
+\]
+Moreover for each fixed $r$ the points of $D_j(y)$ may be made
+pairwise more than $r$ apart in $U$-time by deleting an expected
+$o(k_j)$ points.
+\end{lemma}
+\begin{proof}
+Fix $r$ and $\alpha>0$. There is a finite symmetric $F$ containing
+the identity such that, off a set of measure at most $\alpha$,
+$U^iz\in Fz$ for $|i|\le r$. Remove the points in this exceptional
+set, at expected cost at most $Ck_j\alpha$ by \eqref{mass}, then
+make the sample $F$-separated by \eqref{qs}. This proves the deletion
+assertion by letting $\alpha$ tend to zero and using a minimum deletion
+at each $y$. All choices on finite sets can be made measurably by
+a fixed enumeration. Lemmas~\ref{tail} and \ref{share} and
+\eqref{mass} bound the limsup of the normalized loss by
+$C\int b_r\,d\nu$. Now send $r$ to infinity.
+\end{proof}
+
+\section{The upper bound}
+
+Fix $C>1$ and put $A_j=\{z:m(z)>Ck_j\}$, of measure at most $1/C$.
+From each sample remove all but one of its points in $A_j$, if any.
+This costs at most $C_j(A_j)\log q$ in normalized mean. Call the
+remaining points outside $A_j$ the set $D_j(y)$ and the possible
+remaining point inside it $z_j(y)$. We prove that the reduced
+samples have vanishing normalized loss.
+
+It suffices to work along subsequences with $k_j\to\infty$ or with
+$k_j=k$ fixed. In the first case dropping $z_j(y)$ costs at most
+$(\log q)/k_j$, and Lemma~\ref{regular} applies. Suppose now $k$
+is fixed. Choose $M>C$. On the event that $z_j$ is absent or
+$m(z_j)\le Mk$, Lemma~\ref{regular} applies to the entire reduced sample,
+taking the empty set on the complementary event.
+
+It remains to consider samples with $m(z_j)>Mk$. Fix $r$.
+Use the second part of Lemma~\ref{regular} to separate the points in
+each $D_j(y)$ by more than $r$ in $U$-time, with normalized mean loss
+$o(1)$. Denote the resulting sets by $D'_j(y)$. Group the samples by
+their common point $z=z_j(y)$. For each such $z$ there are only
+finitely many starting points $y$ by \eqref{mass}. Color them so
+that two sets $D'_j(y)$ in the same color have no points within
+$U$-time distance $r$ of one another, including distance zero.
+
+A greedy coloring needs at most
+\[
+                   L=1+\lceil C k^2(2r+1)\rceil
+\]
+colors. Each of the at most $k$ points in one set excludes at most
+$2r+1$ points, and an excluded point can occur in at most $Ck$
+of the other sets. Use the group enumeration based at $z$ to order
+the finite list for this coloring. In each color the union is
+$r$-separated in $U$-time, so Lemmas~\ref{share} and \ref{tail} give
+\[
+    \sum_{y:\,z_j(y)=z}\loss_y(D'_j(y)\cup\{z\})
+      \le L\log q+
+               \sum_{y:\,z_j(y)=z}\ \sum_{w\in D'_j(y)}b_r(w).
+\]
+All entropies in a group may be calculated in the fiber over $z$.
+Integrate over $\{m>Mk\}$, use \eqref{mass} first for $z$ and then
+for $w$, and divide by $k$. The bound becomes
+\[
+                   \frac{L\log q}{kM}+ C\int b_r\,d\nu .
+\]
+First take the limsup in $j$, then let $M\to\infty$ for fixed $r$,
+and finally let $r\to\infty$. This proves the assertion for the
+reduced samples. Consequently
+\[
+   \limsup_j\Delta_j(P)
+        \le(\log q)\limsup_j C_j\big(\{m_j>C k_j\}\big).
+\]
+Sending $C$ to infinity and using \eqref{degree} proves the upper bound.
+
+\section{One partition attaining the bound}
+
+On the product of $Y$ with independent uniform $q$-valued labels
+$\omega=(\omega_g)_{g\in\G}$ use the action
+$(y,\omega)\mapsto(gy,(\omega_{h g})_{h\in\G})$.
+This is an ergodic relative CPE extension. To recall the latter
+property, approximate any finite observation $P$ with
+$H(P\mid\Y)>0$ by a same-alphabet observation $P'$ using the
+factor and finitely many coordinates $F$ of the labels. Take the
+approximation close enough that
+$H(P'\mid\Y)-H(P'\mid P,\Y)>0$. From any finite time set $D$ one
+can greedily retain at least $|D|/|F^{-1}F|$ indices $g$ with disjoint
+$Fg$, taking $F$ nonempty. On these indices the $P'$ observations
+are independent given the factor. The chain rule bounds the entropy
+of the $P$-block given the factor below by the retained size times
+the positive difference above. This gives positive relative rate.
+Ergodicity also follows since an invariant event has zero relative
+rate and the base is ergodic.
+
+\begin{proof}[Lower bound in Theorem~\ref{main}]
+The case $c=0$ follows by taking the time-zero label. Otherwise,
+select increasing indices $j_i$ and sets $A_i$ with
+$C_{j_i}(A_i)\ge c-2^{-i}$ and measures as small as needed.
+They may be chosen so that for $h<i$,
+\[
+      \frac1{k_{j_h}}\int |E_{j_h}(y)\cap A_i|\,d\nu(y)<2^{-i}.
+\]
+Indeed the finitely many preceding visit measures are absolutely
+continuous by \eqref{mass}, and for every positive measure budget
+the limsup of the suprema is at least $c$. Then
+\[
+      B_i=A_i\setminus\bigcup_{l>i} A_l
+      \quad\text{are disjoint and}\quad
+      C_{j_i}(B_i)\ge c-2^{1-i}.
+\]
+
+Use increasing finite measurable equivalence relations exhausting
+the orbit relation modulo null sets \cite{CFW}. For each $i$ take
+one such relation $\fr_i$ far enough along that, except on a set of
+starting points of measure below $2^{-i}$, the whole finite sample
+$E_{j_i}(y)$ lies in one $\fr_i$-class. Choose a measurable representative
+of each class, for example its least point in a fixed Borel ordering.
+For $z\in B_i$ let $a(z)$ be the representative of its $\fr_i$-class.
+Elsewhere put $a(z)=z$. Write $a(z)=h(z)z$, uniquely by freeness.
+
+The single observation
+\[
+                        P(y,\omega)=\omega_{h(y)}
+\]
+has uniform conditional law at every time. At a point $z=gy$ it
+reads the label indexed by $h(z)g$, namely the coordinate corresponding
+to $a(z)$ in the orbit based at $y$. At stage $j_i$ all visits to
+$B_i$ therefore read the same label outside the exceptional set.
+The joint entropy equals the number of distinct coordinates read
+times $\log q$. It follows that
+\[
+       \Delta_{j_i}(P)\ge
+            \big(C_{j_i}(B_i)-2^{-i}\big)\log q .
+\]
+This proves attainment. In fact this lower bound required no
+separation assumption.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{iff}]
+Only necessity of \eqref{qs} remains. If it fails, some finite
+symmetric $F$ containing the identity requires an expected deletion
+of at least $\alpha k_j$ along a subsequence, for some $\alpha>0$.
+Join two sampled points when one is an $F$-translate of the other.
+The endpoints of a maximal matching cover every edge, so the expected
+matching size is at least $\alpha k_j/2$.
+
+On the binary product take $P(\omega)=\prod_{h\in F}\omega_h$,
+using labels zero and one. Adjacent sites have overlapping coordinate
+sets $Fg,Fg'$ since $g'g^{-1}\in F$. Their events of observing one
+have joint probability strictly larger than the product, whence
+their mutual information is positive. The possible overlap sizes
+form a finite list, giving a uniform positive lower bound. Subadditivity
+over matched pairs and remaining singletons bounds the total loss
+below by the sum of the pair losses. Thus $\Delta_j(P)$ cannot
+converge to zero.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CFW} A. Connes, J. Feldman and B. Weiss,
+\href{https://doi.org/10.1017/S014338570000136X}{An amenable equivalence relation is generated by a single transformation},
+\emph{Ergodic Theory Dynam. Systems} \textbf{1} (1981), 431--450.
+\bibitem{RW} D. J. Rudolph and B. Weiss,
+\href{https://doi.org/10.2307/121130}{Entropy and mixing for amenable group actions},
+\emph{Ann. of Math.} (2) \textbf{151} (2000), 1119--1150.
+\href{https://arxiv.org/abs/math/0005304}{arXiv:math/0005304}.
+\end{thebibliography}
+\end{document}
